@@ -1,0 +1,155 @@
+format: clementina-project
+version: 1
+name: SPROUT
+target:
+  machine: clementina-6502
+assets:
+  palettes:
+    - assets/palettes/critter.palette.json
+    - assets/palettes/door.palette.json
+    - assets/palettes/fx.palette.json
+    - assets/palettes/ground.palette.json
+    - assets/palettes/hud.palette.json
+    - assets/palettes/item.palette.json
+    - assets/palettes/ledge.palette.json
+    - assets/palettes/logo.palette.json
+    - assets/palettes/player.palette.json
+    - assets/palettes/sky.palette.json
+    - assets/palettes/spark.palette.json
+    - assets/palettes/spiky.palette.json
+    - assets/palettes/thorn.palette.json
+    - assets/palettes/thorne.palette.json
+    - assets/palettes/ui-hi.palette.json
+    - assets/palettes/ui.palette.json
+  paletteConfigs:
+    - assets/palette-configs/main.palette-config.json
+  tilesets:
+    - assets/tilesets/sprites.tileset.json
+    - assets/tilesets/ui.tileset.json
+    - assets/tilesets/world1.tileset.json
+    - assets/tilesets/world2.tileset.json
+    - assets/tilesets/world3.tileset.json
+    - assets/tilesets/world4.tileset.json
+    - assets/tilesets/world5.tileset.json
+  backgrounds:
+    - assets/backgrounds/title.background.json
+    - assets/backgrounds/panel.background.json
+  overlays: []
+  shapes: []
+  animations: []
+  instruments:
+    - assets/instruments/arp.instrument.json
+    - assets/instruments/bass.instrument.json
+    - assets/instruments/bassp.instrument.json
+    - assets/instruments/bell.instrument.json
+    - assets/instruments/brass.instrument.json
+    - assets/instruments/chip.instrument.json
+    - assets/instruments/ghost.instrument.json
+    - assets/instruments/hat.instrument.json
+    - assets/instruments/kick.instrument.json
+    - assets/instruments/lead.instrument.json
+    - assets/instruments/ohat.instrument.json
+    - assets/instruments/pad.instrument.json
+    - assets/instruments/pluck.instrument.json
+    - assets/instruments/snare.instrument.json
+    - assets/instruments/whistle.instrument.json
+  songs:
+    - assets/songs/title.song.json
+    - assets/songs/start.song.json
+    - assets/songs/world1.song.json
+    - assets/songs/world2.song.json
+    - assets/songs/world3.song.json
+    - assets/songs/world4.song.json
+    - assets/songs/world5.song.json
+    - assets/songs/clear.song.json
+    - assets/songs/miss.song.json
+    - assets/songs/gameover.song.json
+    - assets/songs/ending.song.json
+  sounds:
+    - assets/sounds/jump.sound.json
+    - assets/sounds/spring.sound.json
+    - assets/sounds/stomp.sound.json
+    - assets/sounds/berry.sound.json
+    - assets/sounds/gem.sound.json
+    - assets/sounds/door.sound.json
+    - assets/sounds/crumble.sound.json
+    - assets/sounds/life.sound.json
+    - assets/sounds/pause.sound.json
+    - assets/sounds/select.sound.json
+    - assets/sounds/tick.sound.json
+build:
+  outputDirectory: build
+  assembly:
+    sources:
+      - src/main.s
+    linkerConfig: link.cfg
+    outputName: sprout
+    loadAddress: $1800
+    entrySymbol: game_start
+    includeDirectories:
+      - src
+  assets:
+    folder: ASSETS
+    slots:
+      - {name: title, mia: $14000, size: $800}
+      - {name: panel, mia: $14800, size: $800}
+      - {name: world1, mia: $15000, size: $1800}
+      - {name: world2, mia: $16800, size: $1800}
+      - {name: world3, mia: $18000, size: $1800}
+      - {name: world4, mia: $19800, size: $1800}
+      - {name: world5, mia: $1B000, size: $1800}
+      - {name: m_title, mia: $1C800, size: $1800}
+      - {name: m_start, mia: $1E000, size: $1800}
+      - {name: m_world1, mia: $1F800, size: $1800}
+      - {name: m_world2, mia: $21000, size: $1800}
+      - {name: m_world3, mia: $22800, size: $1800}
+      - {name: m_world4, mia: $24000, size: $1800}
+      - {name: m_world5, mia: $25800, size: $1800}
+      - {name: m_clear, mia: $27000, size: $1800}
+      - {name: m_miss, mia: $28800, size: $1800}
+      - {name: m_gameover, mia: $2A000, size: $1800}
+      - {name: m_ending, mia: $2B800, size: $1800}
+      - {name: x_jump, mia: $2D000, size: $400}
+      - {name: x_spring, mia: $2D400, size: $400}
+      - {name: x_stomp, mia: $2D800, size: $400}
+      - {name: x_berry, mia: $2DC00, size: $400}
+      - {name: x_gem, mia: $2E000, size: $400}
+      - {name: x_door, mia: $2E400, size: $400}
+      - {name: x_crumble, mia: $2E800, size: $400}
+      - {name: x_life, mia: $2EC00, size: $400}
+      - {name: x_pause, mia: $2F000, size: $400}
+      - {name: x_select, mia: $2F400, size: $400}
+      - {name: x_tick, mia: $2F800, size: $400}
+    include:
+      - {kind: paletteConfig, id: palette-config:main, slot: palettes}
+      - {kind: tileset, id: tileset:sprites, slot: chr2}
+      - {kind: tileset, id: tileset:ui, slot: chr3}
+      - {kind: background, id: background:title, slot: title}
+      - {kind: background, id: background:panel, slot: panel}
+      - {kind: tileset, id: tileset:world1, slot: world1}
+      - {kind: tileset, id: tileset:world2, slot: world2}
+      - {kind: tileset, id: tileset:world3, slot: world3}
+      - {kind: tileset, id: tileset:world4, slot: world4}
+      - {kind: tileset, id: tileset:world5, slot: world5}
+      - {kind: song, id: song:title, slot: m_title}
+      - {kind: song, id: song:start, slot: m_start}
+      - {kind: song, id: song:world1, slot: m_world1}
+      - {kind: song, id: song:world2, slot: m_world2}
+      - {kind: song, id: song:world3, slot: m_world3}
+      - {kind: song, id: song:world4, slot: m_world4}
+      - {kind: song, id: song:world5, slot: m_world5}
+      - {kind: song, id: song:clear, slot: m_clear}
+      - {kind: song, id: song:miss, slot: m_miss}
+      - {kind: song, id: song:gameover, slot: m_gameover}
+      - {kind: song, id: song:ending, slot: m_ending}
+      - {kind: sound, id: sound:jump, slot: x_jump}
+      - {kind: sound, id: sound:spring, slot: x_spring}
+      - {kind: sound, id: sound:stomp, slot: x_stomp}
+      - {kind: sound, id: sound:berry, slot: x_berry}
+      - {kind: sound, id: sound:gem, slot: x_gem}
+      - {kind: sound, id: sound:door, slot: x_door}
+      - {kind: sound, id: sound:crumble, slot: x_crumble}
+      - {kind: sound, id: sound:life, slot: x_life}
+      - {kind: sound, id: sound:pause, slot: x_pause}
+      - {kind: sound, id: sound:select, slot: x_select}
+      - {kind: sound, id: sound:tick, slot: x_tick}
