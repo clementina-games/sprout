@@ -33,3 +33,7 @@ and pauses.
   headless emulator frame by frame and checks Sprout's position every
   frame. In the cheats build enemies cannot hurt and Select clears a stage.
   Rebuild with `python3 tools/make_manifest.py` before shipping.
+
+## License
+
+GPLv3. See [LICENSE](LICENSE).
